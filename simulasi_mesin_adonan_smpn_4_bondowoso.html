@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Bebras - Mesin Pembentuk Adonan | SMPN 4 Bondowoso</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .school-badge {
+            background-color: #1a5276;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin: 5px 0 10px 0;
+            font-size: 26px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 15px;
+            margin: 0;
+        }
+        .story-box {
+            background-color: #eef7fe;
+            border-left: 5px solid #3498db;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+        .story-box ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+        .control-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+            align-items: flex-end;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            min-width: 180px;
+        }
+        label {
+            font-weight: bold;
+            color: #495057;
+            font-size: 14px;
+        }
+        select {
+            padding: 10px 12px;
+            font-size: 15px;
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            background-color: white;
+            cursor: pointer;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            min-width: 220px;
+        }
+        .btn {
+            flex: 1;
+            padding: 11px 15px;
+            font-size: 15px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-run {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-run:hover {
+            background-color: #219150;
+        }
+        .btn-reset {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .btn-reset:hover {
+            background-color: #c0392b;
+        }
+        .simulation-area {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .simulation-area h3 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        .step-log {
+            width: 100%;
+            background: #1e272e;
+            color: #dcdde1;
+            padding: 18px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            min-height: 200px;
+            line-height: 1.6;
+            font-size: 14px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .highlight {
+            color: #00d2d3;
+            font-weight: bold;
+        }
+        .success {
+            color: #4cd137;
+            font-weight: bold;
+        }
+        .fail {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #95a5a6;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span class="school-badge">🏫 SMPN 4 BONDOWOSO</span>
+        <h1>🏭 Simulasi Mesin Pembentuk Adonan</h1>
+        <p class="subtitle">Materi Informatika: Berpikir Komputasional (Bebras Task)</p>
+    </div>
+
+    <div class="story-box">
+        <strong>Aturan Mesin:</strong>
+        <ul>
+            <li>Mesin memiliki 3 pintu masuk (1, 2, 3) dan 1 pintu keluar (K).</li>
+            <li>Di sepanjang jalur terdapat alat pengubah bentuk (<span style="color:#3498db; font-weight:bold;">—</span>) dengan aturan <code>A ➔ B</code> (Jika bentuk A lewat, diubah menjadi B. Jika bentuk lain lewat, tidak berubah).</li>
+        </ul>
+        <strong>🎯 Tantangan:</strong> Temukan pintu masuk dan bentuk adonan awal agar kue yang keluar di pintu <strong>K</strong> berbentuk <strong>Persegi (🟦)</strong>!
+    </div>
+
+    <div class="control-panel">
+        <div class="form-group">
+            <label for="inputShape">Pilih Adonan Awal:</label>
+            <select id="inputShape">
+                <option value="Square">Persegi (🟦)</option>
+                <option value="Triangle">Segitiga (🔺)</option>
+                <option value="Circle">Lingkaran (🔵)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="inputDoor">Pilih Pintu Masuk:</label>
+            <select id="inputDoor">
+                <option value="1">Pintu 1</option>
+                <option value="2">Pintu 2</option>
+                <option value="3">Pintu 3</option>
+            </select>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-run" onclick="runSimulation()">Jalankan 🚀</button>
+            <button class="btn btn-reset" onclick="resetSimulation()">Reset 🔄</button>
+        </div>
+    </div>
+
+    <div class="simulation-area">
+        <h3>Proses Jalur & Transformasi:</h3>
+        <div class="step-log" id="logOutput">
+            > Pilih opsi adonan dan pintu, lalu klik "Jalankan" untuk memulai simulasi...
+        </div>
+    </div>
+
+    <div class="footer">
+        Media Pembelajaran Interaktif Informatika &copy; SMPN 4 Bondowoso
+    </div>
+</div>
+
+<script>
+    const shapeEmoji = {
+        'Square': '🟦 (Persegi)',
+        'Triangle': '🔺 (Segitiga)',
+        'Circle': '🔵 (Lingkaran)'
+    };
+
+    function runSimulation() {
+        const startDoor = parseInt(document.getElementById('inputDoor').value);
+        let currentShape = document.getElementById('inputShape').value;
+        const log = document.getElementById('logOutput');
+        
+        log.innerHTML = `> Adonan <span class="highlight">${shapeEmoji[currentShape]}</span> dimasukkan ke <span class="highlight">Pintu ${startDoor}</span>...<br><br>`;
+
+        if (startDoor === 1) {
+            log.innerHTML += `1. Melewati Jalur Pintu 1...<br>`;
+            currentShape = transform(currentShape, 'Square', 'Triangle', 'Alat Pintu 1 (🟦➔🔺)');
+            
+            log.innerHTML += `<br>2. Jalur bergabung dengan alur dari Pintu 2...<br>`;
+            currentShape = transform(currentShape, 'Square', 'Triangle', 'Alat Jalur Utama Upper (🟦➔🔺)');
+            
+            log.innerHTML += `<br>3. Menuju saluran utama bagian bawah...<br>`;
+            currentShape = transform(currentShape, 'Triangle', 'Square', 'Alat Akhir 1 (🔺➔🟦)');
+            currentShape = transform(currentShape, 'Circle', 'Triangle', 'Alat Akhir 2 (🔵➔🔺)');
+
+        } else if (startDoor === 2) {
+            log.innerHTML += `1. Melewati Jalur Pintu 2...<br>`;
+            currentShape = transform(currentShape, 'Circle', 'Square', 'Alat Pintu 2-A (🔵➔🟦)');
+            currentShape = transform(currentShape, 'Triangle', 'Circle', 'Alat Pintu 2-B (🔺➔🔵)');
+            
+            log.innerHTML += `<br>2. Jalur bergabung dengan alur dari Pintu 1...<br>`;
+            currentShape = transform(currentShape, 'Square', 'Triangle', 'Alat Jalur Utama Upper (🟦➔🔺)');
+            
+            log.innerHTML += `<br>3. Menuju saluran utama bagian bawah...<br>`;
+            currentShape = transform(currentShape, 'Triangle', 'Square', 'Alat Akhir 1 (🔺➔🟦)');
+            currentShape = transform(currentShape, 'Circle', 'Triangle', 'Alat Akhir 2 (🔵➔🔺)');
+
+        } else if (startDoor === 3) {
+            log.innerHTML += `1. Melewati Jalur Pintu 3...<br>`;
+            currentShape = transform(currentShape, 'Square', 'Circle', 'Alat Pintu 3-A (🟦➔🔵)');
+            currentShape = transform(currentShape, 'Triangle', 'Circle', 'Alat Pintu 3-B (🔺➔🔵)');
+            
+            log.innerHTML += `<br>2. Menuju saluran utama bagian bawah...<br>`;
+            currentShape = transform(currentShape, 'Triangle', 'Square', 'Alat Akhir 1 (🔺➔🟦)');
+            currentShape = transform(currentShape, 'Circle', 'Triangle', 'Alat Akhir 2 (🔵➔🔺)');
+        }
+
+        log.innerHTML += `<br>----------------------------------------<br>`;
+        log.innerHTML += `🚪 <strong>Hasil Keluar di Pintu K:</strong> <span class="highlight">${shapeEmoji[currentShape]}</span><br>`;
+
+        if (currentShape === 'Square') {
+            log.innerHTML += `<span class="success">🎉 SELAMAT! Tantangan Berhasil! Bobo mendapatkan kue berbentuk PERSEGI!</span>`;
+        } else {
+            log.innerHTML += `<span class="fail">❌ BELUM TEPAT! Kue yang keluar bukan berbentuk Persegi. Coba kombinasi lain!</span>`;
+        }
+    }
+
+    function transform(shape, from, to, toolName) {
+        const log = document.getElementById('logOutput');
+        if (shape === from) {
+            log.innerHTML += `&nbsp;&nbsp;&nbsp;&nbsp;📍 Melewati <b>${toolName}</b>: Diubah -> <span class="highlight">${shapeEmoji[to]}</span><br>`;
+            return to;
+        } else {
+            log.innerHTML += `&nbsp;&nbsp;&nbsp;&nbsp;📍 Melewati <b>${toolName}</b>: Tidak cocok, bentuk tetap -> ${shapeEmoji[shape]}<br>`;
+            return shape;
+        }
+    }
+
+    function resetSimulation() {
+        document.getElementById('inputShape').value = 'Square';
+        document.getElementById('inputDoor').value = '1';
+        document.getElementById('logOutput').innerHTML = '> Pilih opsi adonan dan pintu, lalu klik "Jalankan" untuk memulai simulasi...';
+    }
+</script>
+
+</body>
+</html>
